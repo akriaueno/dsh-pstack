@@ -49,7 +49,7 @@ By default a child runs on the same model as its parent. The `subagent` tool tak
 | Any model slug, when `subagent` has no `model` field | Omit it. The child inherits your model. Say so once per session, not on every call. |
 | Any model slug, when `subagent` has the `model` field | Use the role's line in `pstack-models.md` (below). With no line for the role, omit the model fields. Never pass a Cursor slug. |
 | `auto` or `inherit-parent` | Omit the model fields. |
-| The `pstack-models.mdc` rule, `~/.cursor/rules/pstack-models.mdc` | `$DSH_HOME/pstack-models.md`, or `~/.dsh/pstack-models.md` when `DSH_HOME` is unset. DSH does not load it for you, so `read` it once per session before the first `subagent` call. A missing file means every role inherits. |
+| The `pstack-models.mdc` rule, `~/.cursor/rules/pstack-models.mdc` | `$DSH_HOME/pstack-models.md`, or `~/.dsh/pstack-models.md` when `DSH_HOME` is unset. DSH does not load it for you. When `subagent` has the `model` field, `read` it once per session before the first `subagent` call. Otherwise do not read it. A missing file means every role inherits. |
 | A role value | `<provider> <model> <effort>`, such as `deepseek-official deepseek-reasoner high`. Pass the three parts as `provider`, `model` and `reasoning_effort`. |
 
 ## setup-pstack
