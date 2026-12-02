@@ -43,6 +43,12 @@ npm test
 
 After a sync, compare `harness/dsh.md` with upstream's `docs/harness/claude-code.md` for new Cursor names.
 
+## Credits
+
+- **pstack** is by Lauren Tan (poteto). `skills/`, `agents/` and `docs/guide/` are copied unmodified from [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack).
+- **`harness/dsh.md`** is adapted from pstack's `docs/harness/claude-code.md`. It keeps that file's structure and reuses parts of its text.
+- **[pstack-dsh](https://github.com/aa2246740/pstack-dsh)** by aa2246740 is an earlier pstack port for DSH. This plugin's code was written separately and copies none of it, but reading that port showed how a DSH plugin registers a skill provider.
+
 ## License
 
-MIT. The plugin code is under [`LICENSE`](LICENSE). pstack's skills, agents and guide are by Lauren Tan, under [`LICENSE.pstack`](LICENSE.pstack).
+MIT. The plugin code is under [`LICENSE`](LICENSE). pstack's skills, agents and guide, and the text that `harness/dsh.md` takes from pstack, are by Lauren Tan, under [`LICENSE.pstack`](LICENSE.pstack).

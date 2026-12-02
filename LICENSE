@@ -2,9 +2,11 @@ MIT License
 
 Copyright (c) 2026 Akira Ueno
 
-This covers the plugin code and harness/dsh.md. The files in skills/, agents/
-and docs/guide/ are official pstack by Lauren Tan, copied unmodified from
+This covers the plugin code. The files in skills/, agents/ and docs/guide/
+are official pstack by Lauren Tan, copied unmodified from
 https://github.com/cursor/plugins under the MIT License in LICENSE.pstack.
+harness/dsh.md is adapted from pstack's docs/harness/claude-code.md, so
+LICENSE.pstack also covers the text it takes from that file.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
