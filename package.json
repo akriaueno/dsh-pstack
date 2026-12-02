@@ -1,18 +1,21 @@
 {
   "name": "dsh-pstack",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Official pstack skills for DeepSeek Harness (dsh). Works in the acp profile: the plugin never writes to stdout.",
   "license": "MIT",
   "type": "module",
-  "main": "index.js",
+  "main": "lib/index.js",
   "exports": {
-    ".": "./index.js",
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    },
     "./cordis.patch.yml": "./cordis.patch.yml",
     "./package.json": "./package.json"
   },
   "files": [
-    "index.js",
     "lib",
+    "src",
     "skills",
     "agents",
     "docs",
@@ -24,11 +27,14 @@
     "README.md"
   ],
   "scripts": {
-    "test": "node --test test/*.test.js",
+    "build": "rm -rf lib && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.check.json",
+    "test": "node --test test/*.test.ts",
+    "check": "npm run typecheck && npm run build && npm test",
     "sync": "scripts/sync-upstream.sh"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=22.18"
   },
   "repository": {
     "type": "git",
@@ -45,5 +51,12 @@
     "bundle": {
       "patch": "./cordis.patch.yml"
     }
+  },
+  "types": "lib/index.d.ts",
+  "devDependencies": {
+    "@deepseek-ai/cordis": "4.1.0",
+    "@deepseek-ai/dsh-skill": "0.2.2-rc.5",
+    "@types/node": "^24.0.0",
+    "typescript": "^6.0.3"
   }
 }

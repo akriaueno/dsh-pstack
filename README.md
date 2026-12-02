@@ -8,7 +8,7 @@ It gives DSH the official pstack skills, including `/poteto-mode`.
 
 - **Skills are official pstack, unmodified.** `skills/`, `agents/` and `docs/guide/` are copied from `cursor/plugins` at the commit in [`UPSTREAM`](UPSTREAM). Nothing in them is edited.
 - **One file maps Cursor names to DSH tools.** pstack skills use Cursor tool names. [`harness/dsh.md`](harness/dsh.md) maps them to DSH's own tools, in the same way that pstack's `docs/harness/claude-code.md` does for Claude Code. Each loaded skill starts with a note that tells the model to read that file.
-- **The plugin only registers a skill provider.** Subagents run through DSH's `subagent` tool, so the plugin adds no tools, no web routes and no client code. It has no dependencies and no build step.
+- **The plugin only registers a skill provider.** Subagents run through DSH's `subagent` tool, so the plugin adds no tools, no web routes and no client code. It is written in TypeScript and checked against DSH's own types, and it has no runtime dependencies.
 - **It never writes to stdout.** In DSH's `acp` profile, stdout carries the JSON-RPC stream to the ACP client, and one stray line breaks the session. A test checks this.
 
 ## Install
@@ -33,12 +33,23 @@ Every subagent runs on the same model as the session by default. To choose a mod
 - DSH's default subagent depth is 1, so a subagent cannot start its own subagents unless you raise `subagent.maxDepth`.
 - The model applies the name mapping by reading `harness/dsh.md`. Nothing enforces it.
 
+## Develop
+
+The source is in `src/`. `lib/` is the build output and is committed, so `dsh plugin add github:...` needs no build step.
+
+```sh
+npm install
+npm run check    # typecheck, build, test
+```
+
+Commit `lib/` together with `src/`. CI fails when they differ.
+
 ## Update pstack
 
 ```sh
 scripts/sync-upstream.sh            # latest main of cursor/plugins
 scripts/sync-upstream.sh <commit>   # a specific commit
-npm test
+npm run check
 ```
 
 After a sync, compare `harness/dsh.md` with upstream's `docs/harness/claude-code.md` for new Cursor names.
