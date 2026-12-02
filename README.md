@@ -1,0 +1,48 @@
+# dsh-pstack
+
+[pstack](https://github.com/cursor/plugins/tree/main/pstack) for [DeepSeek Harness](https://www.npmjs.com/package/@deepseek-ai/dsh) (`dsh`), built to work when an ACP client such as T3 Code or Zed starts `dsh`.
+
+It gives DSH the official pstack skills, including `/poteto-mode`.
+
+## How it works
+
+- **Skills are official pstack, unmodified.** `skills/`, `agents/` and `docs/guide/` are copied from `cursor/plugins` at the commit in [`UPSTREAM`](UPSTREAM). Nothing in them is edited.
+- **One file maps Cursor names to DSH tools.** pstack skills use Cursor tool names. [`harness/dsh.md`](harness/dsh.md) maps them to DSH's own tools, in the same way that pstack's `docs/harness/claude-code.md` does for Claude Code. Each loaded skill starts with a note that tells the model to read that file.
+- **The plugin only registers a skill provider.** Subagents run through DSH's `subagent` tool, so the plugin adds no tools, no web routes and no client code. It has no dependencies and no build step.
+- **It never writes to stdout.** In DSH's `acp` profile, stdout carries the JSON-RPC stream to the ACP client, and one stray line breaks the session. A test checks this.
+
+## Install
+
+Pin a commit:
+
+```sh
+dsh plugin --profile acp add 'github:akriaueno/dsh-pstack#<commit>'
+```
+
+Use `--profile web` for the web profile. Start a new session, then type `/poteto-mode`.
+
+Remove it with `dsh plugin --profile acp remove dsh-pstack`.
+
+## Models
+
+Every subagent runs on the same model as the session by default. To choose a model per pstack role, set `modelSelection: true` and `modelDiscovery: true` on the `tool-subagent` row in the profile's `cordis.patch.yml`, then run `/setup-pstack`. It writes `~/.dsh/pstack-models.md`.
+
+## Limits
+
+- Steps that need Cursor Automations, Bugbot or Cursor cloud agents are skipped. `harness/dsh.md` lists them.
+- DSH's default subagent depth is 1, so a subagent cannot start its own subagents unless you raise `subagent.maxDepth`.
+- The model applies the name mapping by reading `harness/dsh.md`. Nothing enforces it.
+
+## Update pstack
+
+```sh
+scripts/sync-upstream.sh            # latest main of cursor/plugins
+scripts/sync-upstream.sh <commit>   # a specific commit
+npm test
+```
+
+After a sync, compare `harness/dsh.md` with upstream's `docs/harness/claude-code.md` for new Cursor names.
+
+## License
+
+MIT. The plugin code is under [`LICENSE`](LICENSE). pstack's skills, agents and guide are by Lauren Tan, under [`LICENSE.pstack`](LICENSE.pstack).

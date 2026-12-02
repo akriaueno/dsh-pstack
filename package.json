@@ -1,0 +1,49 @@
+{
+  "name": "dsh-pstack",
+  "version": "0.1.0",
+  "description": "Official pstack skills for DeepSeek Harness (dsh). Works in the acp profile: the plugin never writes to stdout.",
+  "license": "MIT",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "skills",
+    "agents",
+    "docs",
+    "harness",
+    "cordis.patch.yml",
+    "UPSTREAM",
+    "LICENSE",
+    "LICENSE.pstack",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "sync": "scripts/sync-upstream.sh"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/akriaueno/dsh-pstack.git"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "pstack",
+    "poteto-mode",
+    "acp"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

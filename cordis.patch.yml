@@ -1,0 +1,4 @@
+# Applied by `dsh plugin add`: mounts the plugin in the profile.
+- insert:
+    - id: dsh-pstack
+      name: dsh-pstack
