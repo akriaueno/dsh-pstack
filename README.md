@@ -7,7 +7,7 @@ It gives DSH the official pstack skills, including `/poteto-mode`.
 ## How it works
 
 - **Skills are official pstack, unmodified.** `skills/`, `agents/` and `docs/guide/` are copied from `cursor/plugins` at the commit in [`UPSTREAM`](UPSTREAM). Nothing in them is edited.
-- **One file maps Cursor names to DSH tools.** pstack skills use Cursor tool names. [`harness/dsh.md`](harness/dsh.md) maps them to DSH's own tools, in the same way that pstack's `docs/harness/claude-code.md` does for Claude Code. Each loaded skill starts with a note that tells the model to read that file.
+- **One file maps Cursor names to DSH tools.** pstack skills use Cursor tool names. [`harness/dsh.md`](harness/dsh.md) maps them to DSH's own tools, in the same way that pstack's `docs/harness/claude-code.md` does for Claude Code. A skill that you start with `/name` begins with a note that tells the model to read that file. From there the model reads other pstack skills straight from `skills/`.
 - **The plugin only registers a skill provider.** Subagents run through DSH's `subagent` tool, so the plugin adds no tools, no web routes and no client code. It is written in TypeScript and checked against DSH's own types, and it has no runtime dependencies.
 - **It never writes to stdout.** In DSH's `acp` profile, stdout carries the JSON-RPC stream to the ACP client, and one stray line breaks the session. A test checks this.
 
@@ -25,7 +25,9 @@ Remove it with `dsh plugin --profile acp remove dsh-pstack`.
 
 ## Models
 
-Every subagent runs on the same model as the session by default. To choose a model per pstack role, set `modelSelection: true` and `modelDiscovery: true` on the `tool-subagent` row in the profile's `cordis.patch.yml`, then run `/setup-pstack`. It writes `~/.dsh/pstack-models.md`.
+Every subagent runs on the same model as the session.
+
+A model per pstack role is not tested. It needs DSH itself to allow model selection for subagents: `modelSelection` and `modelDiscovery` on the `tool-subagent` row, and a host setting that lists the allowed models. See the `@deepseek-ai/dsh-tool-subagent` README. With that in place, `/setup-pstack` writes the roles to `~/.dsh/pstack-models.md`.
 
 ## Limits
 

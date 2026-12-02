@@ -15,7 +15,7 @@ export interface Frontmatter {
 
 /** Returns `undefined` when the file has no frontmatter block. */
 export function splitFrontmatter(text: string): Frontmatter | undefined {
-  const lines = text.replace(/^﻿/, '').split(/\r?\n/)
+  const lines = text.replace(/^\uFEFF/, '').split(/\r?\n/)
   if (lines[0]?.trim() !== '---') return undefined
   const end = lines.findIndex((line, index) => index > 0 && line.trim() === '---')
   if (end < 0) return undefined
